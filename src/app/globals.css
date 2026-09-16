@@ -1,26 +1,221 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer theme {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --font-pixel: var(--font-pixel), "Silkscreen", monospace;
+    --font-handwritten: var(--font-handwritten), "Caveat", cursive;
+    --font-sans: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: var(--font-mono), "Geist Mono", monospace;
+
+    /* Light Paper palette */
+    --paper-bg: #fcfaf7;
+    --paper-line: rgba(215, 210, 200, 0.65);
+    --paper-grid: rgba(220, 215, 205, 0.5);
+    --paper-border: #e2ded5;
+    --ink: #18181b;
+    --ink-muted: #52525b;
+
+    /* Pastel sticky & badge palette */
+    --pastel-yellow: #fef08a;
+    --pastel-yellow-border: #facc15;
+    --pastel-yellow-ink: #713f12;
+
+    --pastel-mint: #bbf7d0;
+    --pastel-mint-border: #86efac;
+    --pastel-mint-ink: #14532d;
+
+    --pastel-blue: #bae6fd;
+    --pastel-blue-border: #7dd3fc;
+    --pastel-blue-ink: #0c4a6e;
+
+    --pastel-pink: #fecdd3;
+    --pastel-pink-border: #fda4af;
+    --pastel-pink-ink: #881337;
+
+    --pastel-peach: #fed7aa;
+    --pastel-peach-border: #fdba74;
+    --pastel-peach-ink: #7c2d12;
+
+    --pastel-lavender: #ddd6fe;
+    --pastel-lavender-border: #c4b5fd;
+    --pastel-lavender-ink: #4c1d95;
+  }
+
+  .dark {
+    /* Dark Blueprint / Graph Paper palette */
+    --paper-bg: #0d0f14;
+    --paper-line: rgba(255, 255, 255, 0.08);
+    --paper-grid: rgba(255, 255, 255, 0.06);
+    --paper-border: #232733;
+    --ink: #f4f4f5;
+    --ink-muted: #a1a1aa;
   }
 }
 
+/* Custom font utilities */
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-handwritten {
+  font-family: var(--font-handwritten);
+}
+
+/* Ruled notebook paper background */
+.paper-lined {
+  background-color: var(--paper-bg);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    var(--paper-line) 31px,
+    var(--paper-line) 32px
+  );
+  background-size: 100% 32px;
+}
+
+/* Grid notebook paper background */
+.paper-grid {
+  background-color: var(--paper-bg);
+  background-image: 
+    linear-gradient(to right, var(--paper-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--paper-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Dot grid paper background */
+.paper-dots {
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(var(--paper-grid) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+/* Clean paper background */
+.paper-clean {
+  background-color: var(--paper-bg);
+}
+
+/* Washi tape base */
+.washi-tape {
+  background: rgba(254, 240, 138, 0.75);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(1px);
+  position: absolute;
+  z-index: 20;
+}
+
+.washi-tape-frosted {
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.washi-tape-mint {
+  background: rgba(187, 247, 208, 0.75);
+}
+
+.washi-tape-pink {
+  background: rgba(254, 205, 211, 0.75);
+}
+
+.washi-tape-blue {
+  background: rgba(186, 230, 253, 0.75);
+}
+
+/* Polaroid photo card */
+.polaroid-card {
+  background: #ffffff;
+  padding: 10px 10px 32px 10px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.polaroid-card:hover {
+  transform: translateY(-6px) rotate(0deg) scale(1.02);
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Sticky note styling */
+.sticky-note {
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.sticky-note:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 4px 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Subtle hand-drawn border */
+.sketch-border {
+  border: 1.5px solid #18181b;
+  box-shadow: 2px 2px 0px #18181b;
+}
+
+.sketch-border-sm {
+  border: 1px solid #18181b;
+  box-shadow: 1.5px 1.5px 0px #18181b;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background-color: var(--paper-bg);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Keyboard focus ring */
+:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #71717a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
